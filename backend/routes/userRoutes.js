@@ -2,6 +2,7 @@ const express = require("express");
 const {
   getUsers,
   getTeachers,
+  getStudents,
   getUserById,
   updateUserRole,
   deleteUser,
