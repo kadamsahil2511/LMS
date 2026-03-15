@@ -76,6 +76,7 @@ const deleteUser = async (req, res) => {
 module.exports = {
   getUsers,
   getTeachers,
+  getUserById,
   updateUserRole,
   deleteUser,
 };
