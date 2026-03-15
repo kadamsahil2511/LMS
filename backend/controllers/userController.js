@@ -24,6 +24,18 @@ const getTeachers = async (req, res) => {
   }
 };
 
+// @desc    Get students only
+// @route   GET /api/users/students
+// @access  Private
+const getStudents = async (req, res) => {
+  try {
+    const students = await User.find({ role: "student" });
+    res.status(200).json({ success: true, data: students });
+  } catch (error) {
+    res.status(500).json({ success: false, error: "Server Error" });
+  }
+};
+
 // @desc    Get user by ID
 // @route   GET /api/users/:id
 // @access  Private
@@ -76,6 +88,7 @@ const deleteUser = async (req, res) => {
 module.exports = {
   getUsers,
   getTeachers,
+  getStudents,
   getUserById,
   updateUserRole,
   deleteUser,

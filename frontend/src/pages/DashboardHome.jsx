@@ -26,11 +26,10 @@ const DashboardHome = () => {
     // Fetch stats from API
     const fetchStats = async () => {
         try {
-            // Simplified for demo: in reality, fetch /api/users/count, etc.
-            const usersRes = await API.get("/users");
+            const studentsRes = await API.get("/users/students");
             const teachersRes = await API.get("/users/teachers");
             setStats({
-                totalStudents: usersRes.data.data.filter(u => u.role === "student").length,
+                totalStudents: studentsRes.data.data.length,
                 totalTeachers: teachersRes.data.data.length,
                 avgAttendance: "84%",
                 growth: "+5%"

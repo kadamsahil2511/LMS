@@ -18,6 +18,7 @@ services:
       - "80:80"
     environment:
       - VITE_API_URL=https://api.lms.superuserz.com/api
+      - VITE_GOOGLE_CLIENT_ID=${GOOGLE_CLIENT_ID}
     depends_on:
       - backend
     restart: always

@@ -14,9 +14,8 @@ const ProtectedRoute = ({ children }) => {
 };
 
 function App() {
-  // In production, this should be handled via a config or runtime injection
-  // For now, using as placeholder; the backend verifies the token with its own CLIENT_ID
-  const clientId = window.GOOGLE_CLIENT_ID || "PLACEHOLDER_FOR_DOCKER_INJECTION";
+  // Use Vite env variable for local/prod development
+  const clientId = import.meta.env.VITE_GOOGLE_CLIENT_ID || window.GOOGLE_CLIENT_ID || "PLACEHOLDER";
 
   return (
     <GoogleOAuthProvider clientId={clientId}>

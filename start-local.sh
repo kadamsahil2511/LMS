@@ -9,9 +9,9 @@ echo "🚀 Starting School Management System..."
 echo "📦 Starting Backend..."
 (cd backend && infisical run -- npm run dev) &
 
-# Start Frontend
+# Start Frontend with Infisical
 echo "💻 Starting Frontend..."
-(cd frontend && npm run dev) &
+(cd frontend && infisical run -- npm run dev) &
 
 echo "✅ Local services are starting. Check the logs above."
 wait

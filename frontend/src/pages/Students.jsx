@@ -10,8 +10,8 @@ const Students = () => {
   useEffect(() => {
     const fetchStudents = async () => {
       try {
-        const res = await API.get("/users");
-        setStudents(res.data.data.filter(u => u.role === "student"));
+        const res = await API.get("/users/students");
+        setStudents(res.data.data);
       } catch (err) {
         console.error(err);
       } finally {

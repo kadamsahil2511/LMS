@@ -10,8 +10,8 @@ const Marks = () => {
   useEffect(() => {
     const fetchStudents = async () => {
       try {
-        const res = await API.get("/api/users");
-        setStudents(res.data.data.filter(u => u.role === "student"));
+        const res = await API.get("/users/students");
+        setStudents(res.data.data);
       } catch (err) {
         console.error(err);
       }
@@ -22,14 +22,14 @@ const Marks = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      await API.post("/api/marks", {
+      await API.post("/marks", {
         student: selectedStudent,
         subject,
         marksObtained: Number(marks)
       });
       alert("Marks added!");
       // Optionally trigger performance check
-      await API.post(`/api/analytics/student/${selectedStudent}/alert`);
+      await API.post(`/analytics/student/${selectedStudent}/alert`);
     } catch (err) {
       alert("Error adding marks");
     }

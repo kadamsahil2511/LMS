@@ -10,7 +10,7 @@ const Attendance = () => {
   useEffect(() => {
     const fetchLectures = async () => {
       try {
-        const res = await API.get("/api/lectures");
+        const res = await API.get("/lectures");
         setLectures(res.data.data);
       } catch (err) {
         console.error(err);
@@ -18,8 +18,8 @@ const Attendance = () => {
     };
     const fetchStudents = async () => {
         try {
-            const res = await API.get("/api/users");
-            setStudents(res.data.data.filter(u => u.role === "student"));
+            const res = await API.get("/users/students");
+            setStudents(res.data.data);
         } catch (err) {
             console.error(err);
         }
@@ -40,7 +40,7 @@ const Attendance = () => {
     }));
     
     try {
-      await API.post("/api/attendance", { lectureId: selectedLecture, attendanceData: data });
+      await API.post("/attendance", { lectureId: selectedLecture, attendanceData: data });
       alert("Attendance recorded successfully");
     } catch (err) {
       alert("Error recording attendance");

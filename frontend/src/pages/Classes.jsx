@@ -11,7 +11,7 @@ const Classes = () => {
   useEffect(() => {
     const fetchClasses = async () => {
       try {
-        const res = await API.get("/api/classes");
+        const res = await API.get("/classes");
         setClasses(res.data.data);
       } catch (err) {
         console.error(err);
@@ -24,11 +24,11 @@ const Classes = () => {
 
   const handleCreate = async () => {
     try {
-      await API.post("/api/classes", newClass);
+      await API.post("/classes", newClass);
       alert("Class created!");
       setShowModal(false);
       // Refresh
-      const res = await API.get("/api/classes");
+      const res = await API.get("/classes");
       setClasses(res.data.data);
     } catch (err) {
       alert("Error creating class");
