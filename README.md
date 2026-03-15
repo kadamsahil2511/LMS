@@ -31,14 +31,17 @@ Run the startup script:
 ./start-local.sh
 ```
 
-## Production Deployment (Coolify)
+## Production Deployment (GitHub Actions + Coolify)
 
-1. Create a new service in **Coolify** from this GitHub repo.
-2. Select **Docker Compose** as the build pack.
-3. Add the environment variables listed above in the Coolify UI.
-4. Set the domains:
-   - Frontend: `https://lms.superuserz.com`
-   - Backend: `https://api.lms.superuserz.com`
+1. **GitHub Setup**:
+   - Add `INFISICAL_CLIENT_ID` and `INFISICAL_CLIENT_SECRET` to Repo Secrets.
+   - Add `COOLIFY_WEBHOOK` (from Coolify's "Deploy Webhook" section) to Repo Secrets.
+2. **Coolify Setup**:
+   - Create a new service in **Coolify** from this GitHub repo.
+   - Select **Docker Compose** as the build pack.
+   - In the `docker-compose.yml` on Coolify, you can replace `build: ./backend` with `image: ghcr.io/kadamsahil2511/lms/backend:latest` to use the pre-built images.
+3. **Deployment**:
+   - Every push to `main` will build images on GitHub, push them to GHCR, and tell Coolify to redeploy.
 
 ## Contributing
 - **Clean Architecture**: Keep controllers, routes, and models separate.
